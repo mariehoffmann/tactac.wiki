@@ -1,4 +1,4 @@
-# What does tax2acc?
+# What's tax2acc for?
 
 The application `tax2acc.py` will download files to build a database that maps taxonomic identifiers to accessions. 
 As shown in the [taxonomy schema](https://github.com/mariehoffmann/tax2acc/wiki/Database-Schema), the taxonomy database has four relations. Three of them are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxID). For details see [Wiki Taxonomy](https://github.com/mariehoffmann/tax2acc/wiki/Database-Schema).
@@ -36,8 +36,8 @@ python tax2acc.py (--reference|-r) [--config|-c <config_file>]
 ```
 
 ## Step 4: Build Database
-Start first the installed PostgreSQL server. The script will now create the schema, extract data relevant to reflect the taxonomic tree structure, and perform for each accession an `http` query in order to get the taxID assigned to it. Data is inserted row-wise into the tables (instead of bulk) to ensure constraint satisfaction.
+Start first the installed PostgreSQL server. The script will now create the schema, extract data relevant to reflect the taxonomic tree structure, and perform for each accession an `http` query in order to get the taxID assigned to it. Since this is a serious bottleneck and might be interrupted due to temporary unavailability of one of the servers of NCBI, the `--continue` flag allows you continuation upon interruption (only accession table will then be altered). Data is inserted row-wise into the tables (instead of bulk) to ensure constraint satisfaction.
 
 ```
-python tax2acc.py (--build|-b) [--config|-c <config_file>]
+python tax2acc.py (--build|-b) [--config|-c <config_file>] [--continue]
 ```
