@@ -3,13 +3,6 @@
 The application `tax2acc.py` will download files to build a database that maps taxonomic identifiers to accessions. 
 As shown in the [taxonomy schema](https://github.com/mariehoffmann/tax2acc/wiki/Database-Schema), the taxonomy database has four relations. Three of them are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxID). For details see [Wiki Taxonomy](https://github.com/mariehoffmann/tax2acc/wiki/Database-Schema).
 
-  
-From hereon I assume, you use PostgreSQL, the taxonomy files and the *nt* dataset provided by NCBI, but you can use any reference sequence file following the same format, i.e. fasta format and NCBI nomenclatura for accession numbers. In case you use the `setup.sh` script, the following directories will be created:
-
-  * `~/tax2acc/tmp` for temporary files
-  * `~/tax2acc/taxDB` for the taxonomy database
-  * `~/tax2acc/blastDB` for the reference database   
-
 ## Prerequisites
 
   * Python 3.2 to 3.7 or Python Anaconda
@@ -19,7 +12,7 @@ From hereon I assume, you use PostgreSQL, the taxonomy files and the *nt* datase
   * Free space depending on the size of your reference data set. The complete `nt(.fasta)` data set is about 210 GB large.
   * Make sure that you have write permissions for the download and build locations.
 
-## Step 1: Clone tax2acc
+## Step 1: Clone Repository
 In your git directory:
 ```
 cd ~/git
